@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArtVerse — Virtual Modern Art Museum & Digital Exhibition</title>
+  <meta name="description" content="ArtVerse is an immersive virtual modern art museum showcasing contemporary artworks, emerging artists, and visual storytelling through luxury digital design.">
+  <meta name="keywords" content="digital art, modern art museum, virtual exhibition, contemporary gallery, art discovery">
+  <meta name="theme-color" content="#0B0B0B">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="ArtVerse — Virtual Modern Art Museum">
+  <meta property="og:description" content="Where imagination becomes an experience. Explore stories hidden inside every artwork.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Ambient Sound / Museum Audio Indicator -->
+  <button id="audio-toggle" class="audio-toggle-btn" aria-label="Toggle Museum Ambience Sound" title="Toggle Museum Ambience">
+    <i class="fa-solid fa-volume-xmark" id="audio-icon"></i>
+    <span class="audio-label">Ambience</span>
+  </button>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="main-header" id="header">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo" aria-label="ArtVerse Home">
+        <span class="logo-accent">Art</span>Verse
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#virtual-experience" class="nav-link">Spotlight</a></li>
+          <li><a href="#exhibitions" class="nav-link">Exhibitions</a></li>
+          <li><a href="#artists" class="nav-link">Artists</a></li>
+          <li><a href="#masonry-gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#mood-discovery" class="nav-link">Mood Matcher</a></li>
+          <li><a href="#timeline" class="nav-link">Timeline</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Favorites Trigger -->
+        <button id="favorites-trigger" class="favorites-btn" aria-label="View Favorites Collection">
+          <i class="fa-solid fa-heart"></i>
+          <span class="fav-label">Collection</span>
+          <span id="fav-badge" class="fav-badge">0</span>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle Menu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero-section" aria-label="Welcome to ArtVerse">
+      <div class="hero-bg-wrapper">
+        <img src="assets/images/hero_bg.jpg" alt="ArtVerse Museum Feature Masterpiece" class="hero-bg-img">
+        <div class="hero-overlay"></div>
+        <canvas id="hero-particles" class="hero-particles-canvas"></canvas>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Virtual Contemporary Art Museum
+        </div>
+        <h1 class="hero-title">
+          Where <span class="gold-italic">imagination</span> becomes an experience.
+        </h1>
+        <p class="hero-subtitle">
+          Explore stories hidden inside every artwork. Step inside curated digital exhibitions, discover emerging global masters, and experience art redefined.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#masonry-gallery" class="btn btn-primary">
+            <span>Explore Gallery</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#artists" class="btn btn-secondary">
+            <span>Discover Artists</span>
+          </a>
+        </div>
+
+        <div class="hero-scroll-indicator">
+          <a href="#virtual-experience" aria-label="Scroll to Gallery Experience">
+            <span class="scroll-text">Scroll to Discover</span>
+            <div class="scroll-mouse">
+              <div class="scroll-wheel"></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VIRTUAL GALLERY EXPERIENCE (EDITORIAL MAGAZINE SPOTLIGHT) -->
+    <section id="virtual-experience" class="section virtual-experience-section" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Curatorial Selection</span>
+          <h2 id="experience-heading" class="section-title">The Virtual Gallery Experience</h2>
+          <p class="section-description">
+            Step into an editorial magazine-style showcase. Interact with masterpiece dimensions designed to transcend traditional canvas boundaries.
+          </p>
+        </div>
+
+        <div class="editorial-grid">
+          <!-- Spotlight Item 1 (Featured Main) -->
+          <article class="editorial-card featured-editorial tilt-card" data-artwork-id="art-1">
+            <div class="editorial-img-box">
+              <img src="assets/images/art_abstract_1.jpg" alt="Cosmic Resonance artwork by Elena Rostova" loading="lazy">
+              <div class="editorial-glow"></div>
+            </div>
+            <div class="editorial-content">
+              <div class="art-meta-tags">
+                <span class="tag-gold">Masterpiece Spotlight</span>
+                <span class="tag-dark">Abstract</span>
+              </div>
+              <h3 class="editorial-title">Cosmic Resonance</h3>
+              <p class="editorial-artist">by <strong>Elena Rostova</strong>, 2025</p>
+              <p class="editorial-excerpt">
+                A transcendent interplay of obsidian black textures and fluid 24k gold leaf currents representing the silent primordial pulse of the universe.
+              </p>
+              <div class="editorial-actions">
+                <button class="btn btn-sm btn-gold open-lightbox-btn" data-id="art-1">
+                  <i class="fa-solid fa-expand"></i> View Story & Lightbox
+                </button>
+                <button class="btn-icon favorite-toggle-btn" data-id="art-1" aria-label="Favorite Cosmic Resonance">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Spotlight Item 2 -->
+          <article class="editorial-card tilt-card" data-artwork-id="art-2">
+            <div class="editorial-img-box">
+              <img src="assets/images/art_digital_1.jpg" alt="Ethereal Cybernetics artwork by Marcus Vance" loading="lazy">
+              <div class="editorial-glow"></div>
+            </div>
+            <div class="editorial-content">
+              <div class="art-meta-tags">
+                <span class="tag-dark">Digital Art</span>
+              </div>
+              <h3 class="editorial-title">Ethereal Cybernetics</h3>
+              <p class="editorial-artist">by <strong>Marcus Vance</strong>, 2026</p>
+              <p class="editorial-excerpt">
+                Frosted obsidian glass prisms glowing with internal gold luminescent energy, exploring the soul within synthetic algorithms.
+              </p>
+              <div class="editorial-actions">
+                <button class="btn btn-sm btn-outline open-lightbox-btn" data-id="art-2">
+                  <i class="fa-solid fa-expand"></i> Inspect Piece
+                </button>
+                <button class="btn-icon favorite-toggle-btn" data-id="art-2" aria-label="Favorite Ethereal Cybernetics">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Spotlight Item 3 -->
+          <article class="editorial-card tilt-card" data-artwork-id="art-3">
+            <div class="editorial-img-box">
+              <img src="assets/images/art_photo_1.jpg" alt="Solitude in Shadow photography by Akira Takahashi" loading="lazy">
+              <div class="editorial-glow"></div>
+            </div>
+            <div class="editorial-content">
+              <div class="art-meta-tags">
+                <span class="tag-dark">Fine Photography</span>
+              </div>
+              <h3 class="editorial-title">Solitude in Shadow</h3>
+              <p class="editorial-artist">by <strong>Akira Takahashi</strong>, 2024</p>
+              <p class="editorial-excerpt">
+                Dramatic architectural chiaroscuro capturing single light beams piercing brutalist stone monoliths at dawn.
+              </p>
+              <div class="editorial-actions">
+                <button class="btn btn-sm btn-outline open-lightbox-btn" data-id="art-3">
+                  <i class="fa-solid fa-expand"></i> Inspect Piece
+                </button>
+                <button class="btn-icon favorite-toggle-btn" data-id="art-3" aria-label="Favorite Solitude in Shadow">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED EXHIBITIONS -->
+    <section id="exhibitions" class="section exhibitions-section" aria-labelledby="exhibitions-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Seasonal Collections</span>
+          <h2 id="exhibitions-heading" class="section-title">Featured Exhibitions</h2>
+          <p class="section-description">
+            Immerse yourself in thematic journeys brought to life by master curators.
+          </p>
+        </div>
+
+        <div class="exhibitions-grid">
+          <!-- Exhibition 1 -->
+          <div class="exhibition-card">
+            <div class="exhibition-img-box">
+              <img src="assets/images/exhibition_colors.jpg" alt="Colors of Humanity Exhibition Cover" loading="lazy">
+              <div class="exhibition-overlay"></div>
+              <span class="exhibition-year">2025 — Present</span>
+            </div>
+            <div class="exhibition-details">
+              <span class="exhibition-artist"><i class="fa-solid fa-user-pen"></i> Curated by Elena Rostova</span>
+              <h3 class="exhibition-title">Colors of Humanity</h3>
+              <p class="exhibition-desc">
+                An emotional exploration of liquid gold brushstrokes and vibrant human portraiture, celebrating resilience, empathy, and collective memory.
+              </p>
+              <button class="btn btn-secondary filter-exhibition-btn" data-filter="Abstract">
+                <span>View Exhibition Works</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Exhibition 2 -->
+          <div class="exhibition-card">
+            <div class="exhibition-img-box">
+              <img src="assets/images/exhibition_landscapes.jpg" alt="Silent Landscapes Exhibition Cover" loading="lazy">
+              <div class="exhibition-overlay"></div>
+              <span class="exhibition-year">2026 Season</span>
+            </div>
+            <div class="exhibition-details">
+              <span class="exhibition-artist"><i class="fa-solid fa-user-pen"></i> Curated by Marcus Vance</span>
+              <h3 class="exhibition-title">Silent Landscapes</h3>
+              <p class="exhibition-desc">
+                Surreal, tranquil environments evoking deep solitude. Pristine black waters reflecting infinite golden horizons in atmospheric silence.
+              </p>
+              <button class="btn btn-secondary filter-exhibition-btn" data-filter="Photography">
+                <span>View Exhibition Works</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Exhibition 3 -->
+          <div class="exhibition-card">
+            <div class="exhibition-img-box">
+              <img src="assets/images/exhibition_future.jpg" alt="Future Visions Exhibition Cover" loading="lazy">
+              <div class="exhibition-overlay"></div>
+              <span class="exhibition-year">2026 Avant-Garde</span>
+            </div>
+            <div class="exhibition-details">
+              <span class="exhibition-artist"><i class="fa-solid fa-user-pen"></i> Curated by Akira Takahashi</span>
+              <h3 class="exhibition-title">Future Visions</h3>
+              <p class="exhibition-desc">
+                Cybernetic geometry and architectural neon monoliths floating over dark glass, redefining digital art frontiers for the modern era.
+              </p>
+              <button class="btn btn-secondary filter-exhibition-btn" data-filter="Digital Art">
+                <span>View Exhibition Works</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ARTIST SHOWCASE (3D FLIP CARDS) -->
+    <section id="artists" class="section artists-section" aria-labelledby="artists-heading">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Visionary Creators</span>
+          <h2 id="artists-heading" class="section-title">Artist Showcase</h2>
+          <p class="section-description">
+            Hover or tap cards to flip into the minds of ArtVerse's featured contemporary masters.
+          </p>
+        </div>
+
+        <div class="artists-grid">
+          <!-- Artist 1 -->
+          <div class="artist-flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="assets/images/artist_1.jpg" alt="Elena Rostova" loading="lazy">
+                <div class="artist-front-overlay"></div>
+                <div class="artist-front-info">
+                  <span class="artist-style-tag">Abstract Expressive</span>
+                  <h3 class="artist-name">Elena Rostova</h3>
+                  <p class="artist-origin"><i class="fa-solid fa-location-dot"></i> Vienna, Austria</p>
+                  <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Flip for Bio</span>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <h3 class="artist-back-name">Elena Rostova</h3>
+                <span class="artist-style-tag-back">Gold & Texture Specialist</span>
+                <p class="artist-bio">
+                  Renowned for fusing 24k gold leaf with obsidian mineral pigments. Elena's works have been displayed across Venice, Paris, and Tokyo galleries.
+                </p>
+                <div class="artist-stats">
+                  <div class="stat-item">
+                    <span class="stat-num">14</span>
+                    <span class="stat-lbl">Exhibits</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-num">28</span>
+                    <span class="stat-lbl">Awards</span>
+                  </div>
+                </div>
+                <div class="artist-actions">
+                  <button class="btn btn-sm btn-gold filter-artist-btn" data-artist="Elena Rostova">
+                    View Artworks
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artist 2 -->
+          <div class="artist-flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="assets/images/artist_2.jpg" alt="Marcus Vance" loading="lazy">
+                <div class="artist-front-overlay"></div>
+                <div class="artist-front-info">
+                  <span class="artist-style-tag">Digital Surrealism</span>
+                  <h3 class="artist-name">Marcus Vance</h3>
+                  <p class="artist-origin"><i class="fa-solid fa-location-dot"></i> London, UK</p>
+                  <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Flip for Bio</span>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <h3 class="artist-back-name">Marcus Vance</h3>
+                <span class="artist-style-tag-back">Generative 3D Artist</span>
+                <p class="artist-bio">
+                  Pioneer in algorithmic light dispersion and frosted glass physics. Marcus translates artificial intelligence outputs into soul-stirring visual poems.
+                </p>
+                <div class="artist-stats">
+                  <div class="stat-item">
+                    <span class="stat-num">22</span>
+                    <span class="stat-lbl">Exhibits</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-num">19</span>
+                    <span class="stat-lbl">Awards</span>
+                  </div>
+                </div>
+                <div class="artist-actions">
+                  <button class="btn btn-sm btn-gold filter-artist-btn" data-artist="Marcus Vance">
+                    View Artworks
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artist 3 -->
+          <div class="artist-flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="assets/images/artist_3.jpg" alt="Akira Takahashi" loading="lazy">
+                <div class="artist-front-overlay"></div>
+                <div class="artist-front-info">
+                  <span class="artist-style-tag">Future Minimalist</span>
+                  <h3 class="artist-name">Akira Takahashi</h3>
+                  <p class="artist-origin"><i class="fa-solid fa-location-dot"></i> Kyoto, Japan</p>
+                  <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Flip for Bio</span>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <h3 class="artist-back-name">Akira Takahashi</h3>
+                <span class="artist-style-tag-back">Architectural Photographer</span>
+                <p class="artist-bio">
+                  Exploring the quiet void between shadow and light. Akira's photographs capture brutalist structures turned into serene zen sanctuaries.
+                </p>
+                <div class="artist-stats">
+                  <div class="stat-item">
+                    <span class="stat-num">18</span>
+                    <span class="stat-lbl">Exhibits</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-num">31</span>
+                    <span class="stat-lbl">Awards</span>
+                  </div>
+                </div>
+                <div class="artist-actions">
+                  <button class="btn btn-sm btn-gold filter-artist-btn" data-artist="Akira Takahashi">
+                    View Artworks
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artist 4 -->
+          <div class="artist-flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <img src="assets/images/artist_4.jpg" alt="Amara Diop" loading="lazy">
+                <div class="artist-front-overlay"></div>
+                <div class="artist-front-info">
+                  <span class="artist-style-tag">Contemporary Portraiture</span>
+                  <h3 class="artist-name">Amara Diop</h3>
+                  <p class="artist-origin"><i class="fa-solid fa-location-dot"></i> Dakar, Senegal</p>
+                  <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Flip for Bio</span>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <h3 class="artist-back-name">Amara Diop</h3>
+                <span class="artist-style-tag-back">Mixed Media Master</span>
+                <p class="artist-bio">
+                  Combining traditional textiles, gold leaf, and high-resolution digital painting to craft majestic, modern mythological portraits.
+                </p>
+                <div class="artist-stats">
+                  <div class="stat-item">
+                    <span class="stat-num">16</span>
+                    <span class="stat-lbl">Exhibits</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-num">25</span>
+                    <span class="stat-lbl">Awards</span>
+                  </div>
+                </div>
+                <div class="artist-actions">
+                  <button class="btn btn-sm btn-gold filter-artist-btn" data-artist="Amara Diop">
+                    View Artworks
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MASONRY ART GALLERY (DYNAMIC FILTERING) -->
+    <section id="masonry-gallery" class="section gallery-section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Permanent Collection</span>
+          <h2 id="gallery-heading" class="section-title">Masonry Art Gallery</h2>
+          <p class="section-description">
+            Filter by medium and explore stories, details, and moods preserved in high resolution.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="gallery-filters" role="tablist" aria-label="Gallery Category Filters">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Works</button>
+          <button class="filter-btn" data-filter="Abstract" role="tab" aria-selected="false">Abstract</button>
+          <button class="filter-btn" data-filter="Digital Art" role="tab" aria-selected="false">Digital Art</button>
+          <button class="filter-btn" data-filter="Photography" role="tab" aria-selected="false">Photography</button>
+          <button class="filter-btn" data-filter="Traditional Art" role="tab" aria-selected="false">Traditional Art</button>
+          <button class="filter-btn" data-filter="Modern Art" role="tab" aria-selected="false">Modern Art</button>
+        </div>
+
+        <!-- Masonry Grid -->
+        <div class="masonry-grid" id="masonry-grid">
+          <!-- Item 1 -->
+          <div class="masonry-item" data-category="Abstract" data-artist="Elena Rostova" data-id="art-1">
+            <div class="masonry-card">
+              <div class="card-image-box">
+                <img src="assets/images/art_abstract_1.jpg" alt="Cosmic Resonance" loading="lazy">
+                <div class="card-hover-overlay">
+                  <button class="card-action-btn open-lightbox-btn" data-id="art-1" aria-label="View Cosmic Resonance details">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button class="card-action-btn favorite-toggle-btn" data-id="art-1" aria-label="Save Cosmic Resonance to favorites">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-category">Abstract</span>
+                <h3 class="card-title">Cosmic Resonance</h3>
+                <p class="card-artist">Elena Rostova, 2025</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="masonry-item" data-category="Digital Art" data-artist="Marcus Vance" data-id="art-2">
+            <div class="masonry-card">
+              <div class="card-image-box">
+                <img src="assets/images/art_digital_1.jpg" alt="Ethereal Cybernetics" loading="lazy">
+                <div class="card-hover-overlay">
+                  <button class="card-action-btn open-lightbox-btn" data-id="art-2" aria-label="View Ethereal Cybernetics details">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button class="card-action-btn favorite-toggle-btn" data-id="art-2" aria-label="Save Ethereal Cybernetics to favorites">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-category">Digital Art</span>
+                <h3 class="card-title">Ethereal Cybernetics</h3>
+                <p class="card-artist">Marcus Vance, 2026</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="masonry-item" data-category="Photography" data-artist="Akira Takahashi" data-id="art-3">
+            <div class="masonry-card">
+              <div class="card-image-box">
+                <img src="assets/images/art_photo_1.jpg" alt="Solitude in Shadow" loading="lazy">
+                <div class="card-hover-overlay">
+                  <button class="card-action-btn open-lightbox-btn" data-id="art-3" aria-label="View Solitude in Shadow details">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button class="card-action-btn favorite-toggle-btn" data-id="art-3" aria-label="Save Solitude in Shadow to favorites">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-category">Photography</span>
+                <h3 class="card-title">Solitude in Shadow</h3>
+                <p class="card-artist">Akira Takahashi, 2024</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="masonry-item" data-category="Traditional Art" data-artist="Amara Diop" data-id="art-4">
+            <div class="masonry-card">
+              <div class="card-image-box">
+                <img src="assets/images/art_traditional_1.jpg" alt="Golden Epoch" loading="lazy">
+                <div class="card-hover-overlay">
+                  <button class="card-action-btn open-lightbox-btn" data-id="art-4" aria-label="View Golden Epoch details">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button class="card-action-btn favorite-toggle-btn" data-id="art-4" aria-label="Save Golden Epoch to favorites">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-category">Traditional Art</span>
+                <h3 class="card-title">Golden Epoch</h3>
+                <p class="card-artist">Amara Diop, 2023</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="masonry-item" data-category="Modern Art" data-artist="Elena Rostova" data-id="art-5">
+            <div class="masonry-card">
+              <div class="card-image-box">
+                <img src="assets/images/art_modern_1.jpg" alt="Nebula of Dreams" loading="lazy">
+                <div class="card-hover-overlay">
+                  <button class="card-action-btn open-lightbox-btn" data-id="art-5" aria-label="View Nebula of Dreams details">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button class="card-action-btn favorite-toggle-btn" data-id="art-5" aria-label="Save Nebula of Dreams to favorites">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-category">Modern Art</span>
+                <h3 class="card-title">Nebula of Dreams</h3>
+                <p class="card-artist">Elena Rostova, 2026</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="masonry-item" data-category="Abstract" data-artist="Amara Diop" data-id="art-6">
+            <div class="masonry-card">
+              <div class="card-image-box">
+                <img src="assets/images/art_calm_1.jpg" alt="Oceanic Tranquility" loading="lazy">
+                <div class="card-hover-overlay">
+                  <button class="card-action-btn open-lightbox-btn" data-id="art-6" aria-label="View Oceanic Tranquility details">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button class="card-action-btn favorite-toggle-btn" data-id="art-6" aria-label="Save Oceanic Tranquility to favorites">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-category">Abstract</span>
+                <h3 class="card-title">Oceanic Tranquility</h3>
+                <p class="card-artist">Amara Diop, 2025</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 7 -->
+          <div class="masonry-item" data-category="Digital Art" data-artist="Marcus Vance" data-id="art-7">
+            <div class="masonry-card">
+              <div class="card-image-box">
+                <img src="assets/images/art_happy_1.jpg" alt="Radiant Euphoria" loading="lazy">
+                <div class="card-hover-overlay">
+                  <button class="card-action-btn open-lightbox-btn" data-id="art-7" aria-label="View Radiant Euphoria details">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button class="card-action-btn favorite-toggle-btn" data-id="art-7" aria-label="Save Radiant Euphoria to favorites">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-category">Digital Art</span>
+                <h3 class="card-title">Radiant Euphoria</h3>
+                <p class="card-artist">Marcus Vance, 2025</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 8 -->
+          <div class="masonry-item" data-category="Modern Art" data-artist="Akira Takahashi" data-id="art-8">
+            <div class="masonry-card">
+              <div class="card-image-box">
+                <img src="assets/images/art_energetic_1.jpg" alt="Velocity & Flare" loading="lazy">
+                <div class="card-hover-overlay">
+                  <button class="card-action-btn open-lightbox-btn" data-id="art-8" aria-label="View Velocity & Flare details">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button class="card-action-btn favorite-toggle-btn" data-id="art-8" aria-label="Save Velocity & Flare to favorites">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-category">Modern Art</span>
+                <h3 class="card-title">Velocity & Flare</h3>
+                <p class="card-artist">Akira Takahashi, 2026</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 9 -->
+          <div class="masonry-item" data-category="Photography" data-artist="Elena Rostova" data-id="art-9">
+            <div class="masonry-card">
+              <div class="card-image-box">
+                <img src="assets/images/art_thoughtful_1.jpg" alt="Monolith of Silence" loading="lazy">
+                <div class="card-hover-overlay">
+                  <button class="card-action-btn open-lightbox-btn" data-id="art-9" aria-label="View Monolith of Silence details">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button class="card-action-btn favorite-toggle-btn" data-id="art-9" aria-label="Save Monolith of Silence to favorites">
+                    <i class="fa-regular fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="card-info">
+                <span class="card-category">Photography</span>
+                <h3 class="card-title">Monolith of Silence</h3>
+                <p class="card-artist">Elena Rostova, 2024</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MOOD BASED ART DISCOVERY -->
+    <section id="mood-discovery" class="section mood-section" aria-labelledby="mood-heading">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Interactive Curation</span>
+          <h2 id="mood-heading" class="section-title">Mood-Based Art Discovery</h2>
+          <p class="section-description">
+            Select your current emotional frequency to reveal artworks that resonate with your inner state.
+          </p>
+        </div>
+
+        <div class="mood-selector-container">
+          <button class="mood-btn" data-mood="Calm">
+            <span class="mood-icon">🌿</span>
+            <span class="mood-name">Calm</span>
+            <span class="mood-sub">Serene & Minimal</span>
+          </button>
+          <button class="mood-btn" data-mood="Happy">
+            <span class="mood-icon">✨</span>
+            <span class="mood-name">Happy</span>
+            <span class="mood-sub">Joyful & Radiant</span>
+          </button>
+          <button class="mood-btn" data-mood="Energetic">
+            <span class="mood-icon">⚡</span>
+            <span class="mood-name">Energetic</span>
+            <span class="mood-sub">Bold & Dynamic</span>
+          </button>
+          <button class="mood-btn" data-mood="Thoughtful">
+            <span class="mood-icon">🧠</span>
+            <span class="mood-name">Thoughtful</span>
+            <span class="mood-sub">Deep & Mysterious</span>
+          </button>
+        </div>
+
+        <!-- Mood Output Box -->
+        <div id="mood-display" class="mood-display-box hidden" aria-live="polite">
+          <div class="mood-quote-wrapper">
+            <i class="fa-solid fa-quote-left quote-icon"></i>
+            <blockquote id="mood-quote" class="mood-quote">"Select a mood above to unlock your personalized curatorial journey."</blockquote>
+          </div>
+          <div id="mood-recommendations" class="mood-results-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ARTIST JOURNEY TIMELINE -->
+    <section id="timeline" class="section timeline-section" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Historical Archive</span>
+          <h2 id="timeline-heading" class="section-title">Artist Journey Timeline</h2>
+          <p class="section-description">
+            Tracing the evolution of ArtVerse from an underground digital salon to a premier virtual museum.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-line"></div>
+
+          <!-- Item 1 -->
+          <div class="timeline-item reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-gold-dot"></span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">2019</span>
+              <h3 class="timeline-title">Genesis & Underground Salon</h3>
+              <p class="timeline-text">
+                Founded as an experimental digital salon in Berlin, gathering 12 pioneering digital sculptors and abstract expressionists.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="timeline-item reveal-on-scroll timeline-reverse">
+            <div class="timeline-node">
+              <span class="node-gold-dot"></span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">2021</span>
+              <h3 class="timeline-title">Venice & International Recognition</h3>
+              <p class="timeline-text">
+                Featured at the Venice Digital Art Biennale, receiving accolades for breaking boundaries between physical gold leafing and generative canvas code.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="timeline-item reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-gold-dot"></span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">2023</span>
+              <h3 class="timeline-title">Immersive 3D Experience Architecture</h3>
+              <p class="timeline-text">
+                Re-architected the online museum experience using CSS 3D perspective dynamics, ambient gold particle engines, and accessible digital archives.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="timeline-item reveal-on-scroll timeline-reverse">
+            <div class="timeline-node">
+              <span class="node-gold-dot"></span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">2026</span>
+              <h3 class="timeline-title">Global Masterpiece Pavilion</h3>
+              <p class="timeline-text">
+                ArtVerse opens its permanent virtual contemporary pavilion representing over 50 global creators across 20 countries.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. ARTWORK DETAIL LIGHTBOX MODAL -->
+  <dialog id="artwork-modal" class="artwork-lightbox-modal" aria-labelledby="modal-art-title">
+    <div class="lightbox-container">
+      <button id="modal-close-btn" class="modal-close-btn" aria-label="Close Lightbox">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="lightbox-grid">
+        <div class="lightbox-image-column">
+          <img id="modal-img" src="" alt="Artwork detail image" class="lightbox-image">
+        </div>
+        <div class="lightbox-info-column">
+          <div class="modal-meta-tags">
+            <span id="modal-category" class="tag-gold">Category</span>
+            <span id="modal-year" class="tag-dark">Year</span>
+          </div>
+
+          <h2 id="modal-art-title" class="modal-art-title">Artwork Title</h2>
+          <p id="modal-artist" class="modal-artist-name">by Artist Name</p>
+
+          <hr class="modal-divider">
+
+          <div class="modal-story-box">
+            <h3 class="story-heading"><i class="fa-solid fa-book-open"></i> Story Behind The Work</h3>
+            <p id="modal-story" class="story-text">
+              Story description text will be dynamically populated here...
+            </p>
+          </div>
+
+          <div class="modal-details-list">
+            <div class="detail-row">
+              <span class="detail-label">Medium:</span>
+              <span id="modal-medium" class="detail-value">Digital / Mixed Media</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Dimensions:</span>
+              <span id="modal-dimensions" class="detail-value">3840 x 2160 Ultra HD</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Location:</span>
+              <span class="detail-value">ArtVerse Virtual Vault</span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="modal-fav-btn" class="btn btn-gold modal-fav-btn" data-id="">
+              <i class="fa-regular fa-heart"></i> Add to Collection
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 8. FAVORITES DRAWER MODAL -->
+  <dialog id="favorites-modal" class="favorites-drawer-modal" aria-labelledby="fav-modal-title">
+    <div class="fav-drawer-container">
+      <div class="fav-drawer-header">
+        <h2 id="fav-modal-title" class="fav-drawer-title">
+          <i class="fa-solid fa-heart gold-icon"></i> My Saved Collection
+        </h2>
+        <button id="fav-close-btn" class="modal-close-btn" aria-label="Close Favorites">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="fav-drawer-body">
+        <div id="fav-empty-state" class="fav-empty-state">
+          <i class="fa-regular fa-heart-crack empty-icon"></i>
+          <h3>Your Collection is Empty</h3>
+          <p>Click the heart icon on any artwork card to curate your personal private exhibition.</p>
+          <a href="#masonry-gallery" class="btn btn-gold btn-sm close-fav-and-scroll">Browse Gallery</a>
+        </div>
+        <div id="fav-items-grid" class="fav-items-grid"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 10. FOOTER SECTION -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: About -->
+        <div class="footer-col footer-about">
+          <a href="#hero" class="brand-logo footer-logo">
+            <span class="logo-accent">Art</span>Verse
+          </a>
+          <p class="footer-tagline">"Where imagination becomes an experience."</p>
+          <p class="footer-desc">
+            ArtVerse is a luxury digital art museum dedicated to spotlighting visionary emerging artists and creating transcendent visual narratives through web technology.
+          </p>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Museum Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Hero Pavilion</a></li>
+            <li><a href="#virtual-experience">Curatorial Spotlight</a></li>
+            <li><a href="#exhibitions">Exhibitions</a></li>
+            <li><a href="#artists">Artists Showcase</a></li>
+            <li><a href="#masonry-gallery">Permanent Gallery</a></li>
+            <li><a href="#mood-discovery">Mood Matcher</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Social & Contact -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Connect & Socials</h4>
+          <p class="footer-contact-info"><i class="fa-solid fa-envelope"></i> curator@artverse.museum</p>
+          <p class="footer-contact-info"><i class="fa-solid fa-location-dot"></i> Virtual Pavilion, Metaverse</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter / X" class="social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Behance" class="social-icon"><i class="fa-brands fa-behance"></i></a>
+            <a href="#" aria-label="Artsy" class="social-icon"><i class="fa-solid fa-palette"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 4: Newsletter Subscription -->
+        <div class="footer-col footer-newsletter">
+          <h4 class="footer-heading">Museum Gazette</h4>
+          <p class="newsletter-desc">Subscribe to receive private invitations to new exhibition openings and artist interviews.</p>
+          <form id="newsletter-form" class="newsletter-form">
+            <div class="input-group">
+              <input type="email" id="newsletter-email" placeholder="Enter your email address..." required aria-label="Email for museum gazette">
+              <button type="submit" class="btn btn-gold btn-newsletter" aria-label="Subscribe to newsletter">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 ArtVerse Virtual Modern Art Museum. All rights reserved. Crafted with passion &amp; vanilla web technology.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="js/app.js"></script>
+</body>
+</html>
